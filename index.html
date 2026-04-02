@@ -3,363 +3,267 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kids Fitness Class Player</title>
+  <title>Kids Fitness Course Player - Remote Friendly</title>
   <style>
-    :root {
-      --bg: #0f172a;
-      --panel: #111827;
-      --panel2: #1f2937;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --accent: #22c55e;
-      --warn: #f59e0b;
+    :root{
+      --bg1:#0f172a;--bg2:#1e293b;--card:rgba(255,255,255,.1);--text:#f8fafc;--muted:#cbd5e1;
+      --accent:#38bdf8;--accent2:#22c55e;--danger:#ef4444;--radius:24px;--shadow:0 12px 30px rgba(0,0,0,.35)
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: linear-gradient(135deg, var(--bg), #1e293b);
-      color: var(--text);
-      min-height: 100vh;
-      overflow: hidden;
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text)}
+    body{
+      background:linear-gradient(135deg,var(--bg1),var(--bg2));
+      overflow:hidden;
+      outline:none;
     }
-    .app {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      padding: 18px;
-      gap: 16px;
-    }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .title {
-      font-size: 2rem;
-      font-weight: 700;
-    }
-    .meta {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .chip {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 1rem;
-      color: var(--muted);
-    }
-    .stage {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 16px;
-      min-height: 0;
-    }
-    .card {
-      background: rgba(17,24,39,0.92);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 22px;
-      padding: 24px;
-      min-height: 0;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.25);
-    }
-    .left {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .slide-num { color: var(--warn); font-size: 1.05rem; font-weight: 700; }
-    .slide-title { font-size: 2.6rem; font-weight: 800; line-height: 1.05; }
-    .slide-sub { font-size: 1.25rem; color: var(--muted); }
-    .section-label {
-      font-size: 1rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #93c5fd;
-      font-weight: 700;
-    }
-    .movement-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 6px;
-    }
-    .movement {
-      background: rgba(255,255,255,0.06);
-      border-radius: 16px;
-      padding: 14px;
-      font-size: 1.05rem;
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-    .coach-box {
-      background: rgba(34,197,94,0.12);
-      border-left: 6px solid var(--accent);
-      padding: 16px;
-      border-radius: 14px;
-      font-size: 1.12rem;
-      line-height: 1.45;
-    }
-    .right {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      justify-content: space-between;
-    }
-    .timer-box {
-      background: linear-gradient(180deg, rgba(34,197,94,0.2), rgba(34,197,94,0.08));
-      border-radius: 22px;
-      padding: 20px;
-      border: 1px solid rgba(34,197,94,0.3);
-    }
-    .timer-label { font-size: 1.1rem; color: #dcfce7; }
-    .timer {
-      font-size: 4.8rem;
-      font-weight: 800;
-      margin: 8px 0 16px;
-      letter-spacing: 0.06em;
-    }
-    .controls, .nav {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    button {
-      border: none;
-      border-radius: 18px;
-      padding: 18px 16px;
-      font-size: 1.2rem;
-      font-weight: 700;
-      cursor: pointer;
-      background: #e5e7eb;
-      color: #111827;
-    }
-    button:focus {
-      outline: 4px solid #fbbf24;
-      outline-offset: 2px;
-    }
-    .primary { background: var(--accent); color: #052e16; }
-    .secondary { background: #cbd5e1; color: #0f172a; }
-    .danger { background: #fca5a5; color: #450a0a; }
-    .help {
-      background: rgba(255,255,255,0.06);
-      border-radius: 18px;
-      padding: 18px;
-      line-height: 1.55;
-      color: var(--muted);
-      font-size: 1rem;
-    }
-    .footer-note {
-      text-align: center;
-      color: #94a3b8;
-      font-size: 0.95rem;
-    }
-    @media (max-width: 1100px) {
-      .stage { grid-template-columns: 1fr; }
-      .slide-title { font-size: 2rem; }
-      .timer { font-size: 4rem; }
-      body { overflow: auto; }
+    body:focus{outline:none}
+    .app{display:grid;grid-template-rows:auto 1fr auto;min-height:100vh;padding:24px;gap:18px}
+    .topbar,.bottombar{display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .brand{display:flex;gap:14px;align-items:center}
+    .brand-badge{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--accent),#8b5cf6);display:grid;place-items:center;font-size:28px;box-shadow:var(--shadow)}
+    .brand h1{margin:0;font-size:28px}
+    .brand p,.footer-note{margin:4px 0 0;color:var(--muted);font-size:16px}
+    .status{display:flex;gap:12px;flex-wrap:wrap}
+    .pill{background:var(--card);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:10px 16px;color:var(--muted)}
+    .main{display:grid;grid-template-columns:1.5fr .9fr;gap:22px;min-height:0}
+    .slide,.sidepanel{background:var(--card);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(14px);min-height:0}
+    .slide{padding:32px;display:grid;grid-template-rows:auto auto 1fr auto;gap:18px}
+    .slide-tag{display:inline-block;padding:10px 14px;border-radius:999px;background:rgba(56,189,248,.18);color:#bae6fd;font-weight:700;font-size:18px;width:fit-content}
+    .slide h2{margin:0;font-size:46px;line-height:1.05}
+    .slide-desc{margin:0;color:var(--muted);font-size:25px;line-height:1.4}
+    .movement-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+    .movement{background:rgba(255,255,255,.08);border-radius:18px;padding:18px;font-size:23px;border:1px solid rgba(255,255,255,.1)}
+    .coach-note{background:rgba(34,197,94,.12);color:#dcfce7;border:1px solid rgba(34,197,94,.22);border-radius:18px;padding:18px 20px;font-size:21px}
+    .sidepanel{padding:24px;display:grid;grid-template-rows:auto auto 1fr auto;gap:18px}
+    .timer-label{font-size:18px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+    .timer{font-size:74px;font-weight:800;line-height:1}
+    .progress{height:14px;width:100%;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden}
+    .progress-bar{height:100%;width:100%;background:linear-gradient(90deg,var(--accent2),#f59e0b);transition:width .3s linear}
+    .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    button{border:none;border-radius:18px;padding:18px 16px;font-size:22px;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
+    .btn-primary{background:var(--accent);color:#082f49}
+    .btn-secondary{background:rgba(255,255,255,.14);color:var(--text)}
+    .btn-success{background:var(--accent2);color:#052e16}
+    .btn-danger{background:var(--danger);color:#fff}
+    .help{background:rgba(255,255,255,.08);border-radius:18px;padding:16px 18px;color:var(--muted);font-size:18px;line-height:1.5}
+    .dots{display:flex;gap:8px;flex-wrap:wrap}
+    .dot{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.2)}
+    .dot.active{background:var(--accent)}
+    .remote-banner{background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.25);border-radius:18px;padding:14px 16px;font-size:18px;color:#e0f2fe}
+    .remote-banner strong{color:#fff}
+    .tapzones{position:fixed;inset:0;pointer-events:none}
+    .zone{position:absolute;top:0;bottom:0;width:10vw;pointer-events:auto;opacity:0}
+    .zone.left{left:0}
+    .zone.right{right:0}
+    @media (max-width:1100px){
+      .main{grid-template-columns:1fr}
+      .slide h2{font-size:38px}.slide-desc{font-size:22px}.movement{font-size:20px}.timer{font-size:58px}
+      body{overflow:auto}
     }
   </style>
 </head>
-<body>
-  <div class="app">
-    <div class="topbar">
-      <div class="title">Kids Fitness TV Lesson</div>
-      <div class="meta">
-        <div class="chip" id="progressChip">Slide 1 / 6</div>
-        <div class="chip">Fire TV Remote Ready</div>
-        <div class="chip">Phone Remote Ready</div>
-      </div>
-    </div>
-
-    <div class="stage">
-      <div class="card left">
-        <div class="slide-num" id="slideNum"></div>
-        <div class="slide-title" id="slideTitle"></div>
-        <div class="slide-sub" id="slideSub"></div>
-
-        <div>
-          <div class="section-label">Movements</div>
-          <div class="movement-list" id="movementList"></div>
-        </div>
-
-        <div>
-          <div class="section-label">Coach Cue</div>
-          <div class="coach-box" id="coachCue"></div>
-        </div>
-      </div>
-
-      <div class="card right">
-        <div class="timer-box">
-          <div class="timer-label">Current Segment Timer</div>
-          <div class="timer" id="timerDisplay">03:00</div>
-          <div class="controls">
-            <button class="primary" id="startPauseBtn">Start / Pause</button>
-            <button class="danger" id="resetBtn">Reset Timer</button>
-          </div>
-        </div>
-
-        <div class="nav">
-          <button class="secondary" id="prevBtn">⬅ Previous</button>
-          <button class="primary" id="nextBtn">Next ➜</button>
-        </div>
-
-        <div class="help">
-          <strong>Controls</strong><br>
-          Remote / Phone: use left and right to move, then press select.<br>
-          Keyboard: ← previous, → next, space start/pause, R reset.<br>
-          This file is self-contained, so it can be hosted on GitHub Pages or any static site.
-        </div>
-      </div>
-    </div>
-
-    <div class="footer-note">6-slide sample lesson for TV playback. Replace the content with your own class plan later.</div>
+<body tabindex="0">
+  <div class="tapzones">
+    <button class="zone left" id="zonePrev" aria-label="Previous slide"></button>
+    <button class="zone right" id="zoneNext" aria-label="Next slide"></button>
   </div>
 
-  <script>
-    const slides = [
-      {
-        title: 'Greeting Circle',
-        sub: '3 minutes · welcome, names, body check-in',
-        duration: 180,
-        movements: ['Name jog in place', 'Big arm circles', 'Toe taps', 'Reach to sky'],
-        cue: 'Keep energy high. Make eye contact, learn names fast, and set one simple class rule: move fast, listen faster.'
-      },
-      {
-        title: 'Warm-Up Run & Animal Moves',
-        sub: '6 minutes · raise heart rate and prep joints',
-        duration: 360,
-        movements: ['Light jog', 'Bear crawl', 'High knees', 'Side shuffle'],
-        cue: 'No dead time. Demo once, then keep them rotating. Correct posture only if it affects safety or pace.'
-      },
-      {
-        title: 'Jump Box Challenge',
-        sub: '7 minutes · power and landing mechanics',
-        duration: 420,
-        movements: ['Step jump', 'Stick landing', 'Squat reset', 'Single hop option'],
-        cue: 'Own the landing. Knees track over toes, chest stays up, and every rep finishes in control.'
-      },
-      {
-        title: 'Obstacle Relay',
-        sub: '8 minutes · teamwork and speed',
-        duration: 480,
-        movements: ['Crawl over barrier', 'Cone sprint', 'Balance beam walk', 'Wall ball finish'],
-        cue: 'Split into teams only if the lane flow is clean. Chaos kills coaching. Keep the relay route brutally simple.'
-      },
-      {
-        title: 'Strength Station',
-        sub: '6 minutes · bodyweight control',
-        duration: 360,
-        movements: ['Air squats', 'Plank hold', 'Mountain climbers', 'Forward lunges'],
-        cue: 'Quality beats speed here. Use a hard stop if form collapses. Kids remember the standard you enforce.'
-      },
-      {
-        title: 'Cooldown & Summary',
-        sub: '5 minutes · breathing, stretch, recap',
-        duration: 300,
-        movements: ['Walk lap', 'Quad stretch', 'Big inhale/exhale', 'Win of the day'],
-        cue: 'End clean. Ask what they learned, praise effort specifically, and preview the next class so parents hear value.'
-      }
-    ];
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-badge">🏃</div>
+        <div>
+          <h1>Kids Fitness Course</h1>
+          <p>Fire TV remote-ready player</p>
+        </div>
+      </div>
+      <div class="status">
+        <div class="pill" id="slideCounter">Page 1 / 6</div>
+        <div class="pill" id="durationLabel">5 min</div>
+      </div>
+    </div>
 
-    let current = 0;
-    let timeLeft = slides[0].duration;
-    let timerId = null;
+    <div class="main">
+      <section class="slide" aria-live="polite">
+        <span class="slide-tag" id="slideTag">Greeting</span>
+        <h2 id="slideTitle">Welcome Circle</h2>
+        <p class="slide-desc" id="slideDesc">Say hello, set expectations, and wake up attention with light movement.</p>
+        <div class="movement-list" id="movementList"></div>
+        <div class="coach-note" id="coachNote"></div>
+      </section>
 
-    const slideNum = document.getElementById('slideNum');
-    const slideTitle = document.getElementById('slideTitle');
-    const slideSub = document.getElementById('slideSub');
-    const movementList = document.getElementById('movementList');
-    const coachCue = document.getElementById('coachCue');
-    const timerDisplay = document.getElementById('timerDisplay');
-    const progressChip = document.getElementById('progressChip');
+      <aside class="sidepanel">
+        <div class="remote-banner">
+          <strong>Remote mode:</strong> Left/Right changes pages. Center button toggles timer. If Fire TV keeps moving focus instead of flipping pages, press the back button once, then try again.
+        </div>
+        <div>
+          <div class="timer-label">Current Page Timer</div>
+          <div class="timer" id="timerDisplay">05:00</div>
+          <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-success" id="startPauseBtn">Start / Pause</button>
+          <button class="btn-danger" id="resetBtn">Reset</button>
+        </div>
+        <div class="help">
+          Phone remote or TV remote:<br>
+          • Left = previous page<br>
+          • Right = next page<br>
+          • Center / Enter = start or pause timer<br>
+          • Up = +30 sec<br>
+          • Down = reset timer
+        </div>
+        <div>
+          <div class="btn-row">
+            <button class="btn-secondary" id="prevBtn">◀ Previous</button>
+            <button class="btn-primary" id="nextBtn">Next ▶</button>
+          </div>
+          <div class="dots" id="dots" style="margin-top:14px"></div>
+        </div>
+      </aside>
+    </div>
 
-    function fmt(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, '0');
-      const s = String(sec % 60).padStart(2, '0');
-      return `${m}:${s}`;
-    }
+    <div class="bottombar">
+      <div class="footer-note">Made for Silk browser on Fire TV.</div>
+      <div class="footer-note">Touch, keyboard, phone remote, and TV remote supported.</div>
+    </div>
+  </div>
 
-    function render() {
-      const s = slides[current];
-      slideNum.textContent = `Slide ${current + 1}`;
-      slideTitle.textContent = s.title;
-      slideSub.textContent = s.sub;
-      coachCue.textContent = s.cue;
-      progressChip.textContent = `Slide ${current + 1} / ${slides.length}`;
-      movementList.innerHTML = s.movements.map(m => `<div class="movement">${m}</div>`).join('');
-      timerDisplay.textContent = fmt(timeLeft);
-    }
+<script>
+const slides = [
+  {tag:"Greeting",title:"Welcome Circle",desc:"Say hello, set expectations, and wake up attention with light movement.",duration:300,movements:["Wave + name callout","March in place","2 jumping jacks","Arms up / touch toes"],note:"Coach cue: Use simple names, eye contact, and big gestures to establish focus fast."},
+  {tag:"Warm-Up",title:"Run, Jog, Freeze",desc:"Children move around the space and freeze on command to build body control.",duration:300,movements:["Light run","Jog backward slowly","Freeze balance","High knees"],note:"Coach cue: Keep turns short. Reward fast listening, not just speed."},
+  {tag:"Skill Game 1",title:"Single-Leg Hop Path",desc:"Hop through floor markers or soft spots with balance and rhythm.",duration:360,movements:["Single-leg hop","Two-foot reset","Reach and balance","Side hop"],note:"Coach cue: Younger kids can switch to two-foot hops. Older kids hold the landing."},
+  {tag:"Skill Game 2",title:"Obstacle Bear Crawl",desc:"Crawl under and over simple obstacles to train coordination and core control.",duration:360,movements:["Bear crawl forward","Crawl over foam block","Crawl under barrier","Fast finish sprint"],note:"Coach cue: Keep hips low. Slow, clean crawling beats rushed sloppy movement."},
+  {tag:"Team Training",title:"Relay with Wall Balls",desc:"Teams rotate through a relay: run, squat, toss, and return.",duration:420,movements:["Short run","3 squats","Soft wall ball toss","Tag next teammate"],note:"Coach cue: Prioritize clean sequencing and team cheering over competition intensity."},
+  {tag:"Summary",title:"Cooldown + Win Review",desc:"Bring energy down, stretch briefly, and review one success from class.",duration:240,movements:["Deep breath","Reach tall","Touch knees / toes","Group clap finish"],note:"Coach cue: End with one specific praise point so parents hear value immediately."}
+];
 
-    function stopTimer() {
-      if (timerId) {
+let currentIndex = 0, remaining = slides[0].duration, initialDuration = slides[0].duration, timerId = null, running = false;
+
+const $ = (id) => document.getElementById(id);
+const slideTag = $('slideTag'), slideTitle = $('slideTitle'), slideDesc = $('slideDesc'),
+      movementList = $('movementList'), coachNote = $('coachNote'), slideCounter = $('slideCounter'),
+      durationLabel = $('durationLabel'), timerDisplay = $('timerDisplay'), progressBar = $('progressBar'),
+      dots = $('dots');
+
+function formatTime(sec){
+  const m = String(Math.floor(sec/60)).padStart(2,'0');
+  const s = String(Math.floor(sec%60)).padStart(2,'0');
+  return `${m}:${s}`;
+}
+function renderDots(){
+  dots.innerHTML = '';
+  slides.forEach((_,i)=>{
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===currentIndex ? ' active':'');
+    dots.appendChild(d);
+  });
+}
+function updateTimerUI(){
+  timerDisplay.textContent = formatTime(remaining);
+  const ratio = Math.max(0, Math.min(1, remaining / initialDuration));
+  progressBar.style.width = `${ratio*100}%`;
+}
+function hardFocusBody(){
+  setTimeout(() => { document.body.focus(); }, 0);
+}
+function renderSlide(){
+  const s = slides[currentIndex];
+  slideTag.textContent = s.tag;
+  slideTitle.textContent = s.title;
+  slideDesc.textContent = s.desc;
+  coachNote.textContent = s.note;
+  slideCounter.textContent = `Page ${currentIndex+1} / ${slides.length}`;
+  durationLabel.textContent = `${Math.round(s.duration/60)} min`;
+  movementList.innerHTML = '';
+  s.movements.forEach(text => {
+    const div = document.createElement('div');
+    div.className = 'movement';
+    div.textContent = text;
+    movementList.appendChild(div);
+  });
+  initialDuration = s.duration;
+  remaining = s.duration;
+  running = false;
+  clearInterval(timerId);
+  timerId = null;
+  updateTimerUI();
+  renderDots();
+  hardFocusBody();
+}
+function toggleTimer(){
+  running = !running;
+  if(running){
+    timerId = setInterval(()=>{
+      remaining -= 1;
+      if(remaining <= 0){
+        remaining = 0;
+        running = false;
         clearInterval(timerId);
         timerId = null;
       }
-    }
+      updateTimerUI();
+    },1000);
+  } else {
+    clearInterval(timerId);
+    timerId = null;
+  }
+  hardFocusBody();
+}
+function resetTimer(){
+  running = false;
+  clearInterval(timerId);
+  timerId = null;
+  remaining = slides[currentIndex].duration;
+  updateTimerUI();
+  hardFocusBody();
+}
+function changeSlide(delta){
+  const next = currentIndex + delta;
+  if(next < 0 || next >= slides.length) return;
+  currentIndex = next;
+  renderSlide();
+}
+function addSeconds(delta){
+  remaining = Math.max(0, remaining + delta);
+  initialDuration = Math.max(initialDuration, remaining);
+  updateTimerUI();
+  hardFocusBody();
+}
 
-    function resetTimer() {
-      stopTimer();
-      timeLeft = slides[current].duration;
-      render();
-    }
+$('nextBtn').onclick = () => changeSlide(1);
+$('prevBtn').onclick = () => changeSlide(-1);
+$('startPauseBtn').onclick = toggleTimer;
+$('resetBtn').onclick = resetTimer;
+$('zonePrev').onclick = () => changeSlide(-1);
+$('zoneNext').onclick = () => changeSlide(1);
 
-    function toggleTimer() {
-      if (timerId) {
-        stopTimer();
-        return;
-      }
-      timerId = setInterval(() => {
-        if (timeLeft > 0) {
-          timeLeft -= 1;
-          timerDisplay.textContent = fmt(timeLeft);
-        } else {
-          stopTimer();
-        }
-      }, 1000);
-    }
+document.addEventListener('keydown', (e) => {
+  const key = e.key;
+  const code = e.keyCode || e.which;
 
-    function nextSlide() {
-      stopTimer();
-      current = (current + 1) % slides.length;
-      timeLeft = slides[current].duration;
-      render();
-    }
+  // Fire TV / Android TV commonly map remote arrows to these keyCodes.
+  const left = key === 'ArrowLeft' || code === 21 || code === 37;
+  const right = key === 'ArrowRight' || code === 22 || code === 39;
+  const up = key === 'ArrowUp' || code === 19 || code === 38;
+  const down = key === 'ArrowDown' || code === 20 || code === 40;
+  const enter = key === 'Enter' || code === 23 || code === 13 || code === 66;
+  const back = key === 'Backspace' || code === 4 || code === 8;
 
-    function prevSlide() {
-      stopTimer();
-      current = (current - 1 + slides.length) % slides.length;
-      timeLeft = slides[current].duration;
-      render();
-    }
+  if(left){ e.preventDefault(); e.stopPropagation(); changeSlide(-1); return; }
+  if(right){ e.preventDefault(); e.stopPropagation(); changeSlide(1); return; }
+  if(up){ e.preventDefault(); e.stopPropagation(); addSeconds(30); return; }
+  if(down){ e.preventDefault(); e.stopPropagation(); resetTimer(); return; }
+  if(enter || key === ' ' || code === 32){ e.preventDefault(); e.stopPropagation(); toggleTimer(); return; }
+  if(back){ hardFocusBody(); }
+}, true);
 
-    document.getElementById('nextBtn').addEventListener('click', nextSlide);
-    document.getElementById('prevBtn').addEventListener('click', prevSlide);
-    document.getElementById('startPauseBtn').addEventListener('click', toggleTimer);
-    document.getElementById('resetBtn').addEventListener('click', resetTimer);
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        nextSlide();
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        prevSlide();
-      } else if (e.key === ' ' || e.code === 'Space') {
-        e.preventDefault();
-        toggleTimer();
-      } else if (e.key.toLowerCase() === 'r') {
-        e.preventDefault();
-        resetTimer();
-      }
-    });
-
-    render();
-  </script>
+document.addEventListener('click', hardFocusBody);
+window.addEventListener('load', () => {
+  renderSlide();
+  hardFocusBody();
+});
+</script>
 </body>
 </html>
