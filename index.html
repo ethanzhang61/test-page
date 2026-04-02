@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kids Fitness Class Player</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --panel2: #1f2937;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #22c55e;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, var(--bg), #1e293b);
+      color: var(--text);
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    .app {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      padding: 18px;
+      gap: 16px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .title {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+    .stage {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      min-height: 0;
+    }
+    .card {
+      background: rgba(17,24,39,0.92);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 22px;
+      padding: 24px;
+      min-height: 0;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+    }
+    .left {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .slide-num { color: var(--warn); font-size: 1.05rem; font-weight: 700; }
+    .slide-title { font-size: 2.6rem; font-weight: 800; line-height: 1.05; }
+    .slide-sub { font-size: 1.25rem; color: var(--muted); }
+    .section-label {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+      font-weight: 700;
+    }
+    .movement-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .movement {
+      background: rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 1.05rem;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .coach-box {
+      background: rgba(34,197,94,0.12);
+      border-left: 6px solid var(--accent);
+      padding: 16px;
+      border-radius: 14px;
+      font-size: 1.12rem;
+      line-height: 1.45;
+    }
+    .right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      justify-content: space-between;
+    }
+    .timer-box {
+      background: linear-gradient(180deg, rgba(34,197,94,0.2), rgba(34,197,94,0.08));
+      border-radius: 22px;
+      padding: 20px;
+      border: 1px solid rgba(34,197,94,0.3);
+    }
+    .timer-label { font-size: 1.1rem; color: #dcfce7; }
+    .timer {
+      font-size: 4.8rem;
+      font-weight: 800;
+      margin: 8px 0 16px;
+      letter-spacing: 0.06em;
+    }
+    .controls, .nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    button {
+      border: none;
+      border-radius: 18px;
+      padding: 18px 16px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #e5e7eb;
+      color: #111827;
+    }
+    button:focus {
+      outline: 4px solid #fbbf24;
+      outline-offset: 2px;
+    }
+    .primary { background: var(--accent); color: #052e16; }
+    .secondary { background: #cbd5e1; color: #0f172a; }
+    .danger { background: #fca5a5; color: #450a0a; }
+    .help {
+      background: rgba(255,255,255,0.06);
+      border-radius: 18px;
+      padding: 18px;
+      line-height: 1.55;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .footer-note {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+    @media (max-width: 1100px) {
+      .stage { grid-template-columns: 1fr; }
+      .slide-title { font-size: 2rem; }
+      .timer { font-size: 4rem; }
+      body { overflow: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="title">Kids Fitness TV Lesson</div>
+      <div class="meta">
+        <div class="chip" id="progressChip">Slide 1 / 6</div>
+        <div class="chip">Fire TV Remote Ready</div>
+        <div class="chip">Phone Remote Ready</div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="card left">
+        <div class="slide-num" id="slideNum"></div>
+        <div class="slide-title" id="slideTitle"></div>
+        <div class="slide-sub" id="slideSub"></div>
+
+        <div>
+          <div class="section-label">Movements</div>
+          <div class="movement-list" id="movementList"></div>
+        </div>
+
+        <div>
+          <div class="section-label">Coach Cue</div>
+          <div class="coach-box" id="coachCue"></div>
+        </div>
+      </div>
+
+      <div class="card right">
+        <div class="timer-box">
+          <div class="timer-label">Current Segment Timer</div>
+          <div class="timer" id="timerDisplay">03:00</div>
+          <div class="controls">
+            <button class="primary" id="startPauseBtn">Start / Pause</button>
+            <button class="danger" id="resetBtn">Reset Timer</button>
+          </div>
+        </div>
+
+        <div class="nav">
+          <button class="secondary" id="prevBtn">⬅ Previous</button>
+          <button class="primary" id="nextBtn">Next ➜</button>
+        </div>
+
+        <div class="help">
+          <strong>Controls</strong><br>
+          Remote / Phone: use left and right to move, then press select.<br>
+          Keyboard: ← previous, → next, space start/pause, R reset.<br>
+          This file is self-contained, so it can be hosted on GitHub Pages or any static site.
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">6-slide sample lesson for TV playback. Replace the content with your own class plan later.</div>
+  </div>
+
+  <script>
+    const slides = [
+      {
+        title: 'Greeting Circle',
+        sub: '3 minutes · welcome, names, body check-in',
+        duration: 180,
+        movements: ['Name jog in place', 'Big arm circles', 'Toe taps', 'Reach to sky'],
+        cue: 'Keep energy high. Make eye contact, learn names fast, and set one simple class rule: move fast, listen faster.'
+      },
+      {
+        title: 'Warm-Up Run & Animal Moves',
+        sub: '6 minutes · raise heart rate and prep joints',
+        duration: 360,
+        movements: ['Light jog', 'Bear crawl', 'High knees', 'Side shuffle'],
+        cue: 'No dead time. Demo once, then keep them rotating. Correct posture only if it affects safety or pace.'
+      },
+      {
+        title: 'Jump Box Challenge',
+        sub: '7 minutes · power and landing mechanics',
+        duration: 420,
+        movements: ['Step jump', 'Stick landing', 'Squat reset', 'Single hop option'],
+        cue: 'Own the landing. Knees track over toes, chest stays up, and every rep finishes in control.'
+      },
+      {
+        title: 'Obstacle Relay',
+        sub: '8 minutes · teamwork and speed',
+        duration: 480,
+        movements: ['Crawl over barrier', 'Cone sprint', 'Balance beam walk', 'Wall ball finish'],
+        cue: 'Split into teams only if the lane flow is clean. Chaos kills coaching. Keep the relay route brutally simple.'
+      },
+      {
+        title: 'Strength Station',
+        sub: '6 minutes · bodyweight control',
+        duration: 360,
+        movements: ['Air squats', 'Plank hold', 'Mountain climbers', 'Forward lunges'],
+        cue: 'Quality beats speed here. Use a hard stop if form collapses. Kids remember the standard you enforce.'
+      },
+      {
+        title: 'Cooldown & Summary',
+        sub: '5 minutes · breathing, stretch, recap',
+        duration: 300,
+        movements: ['Walk lap', 'Quad stretch', 'Big inhale/exhale', 'Win of the day'],
+        cue: 'End clean. Ask what they learned, praise effort specifically, and preview the next class so parents hear value.'
+      }
+    ];
+
+    let current = 0;
+    let timeLeft = slides[0].duration;
+    let timerId = null;
+
+    const slideNum = document.getElementById('slideNum');
+    const slideTitle = document.getElementById('slideTitle');
+    const slideSub = document.getElementById('slideSub');
+    const movementList = document.getElementById('movementList');
+    const coachCue = document.getElementById('coachCue');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const progressChip = document.getElementById('progressChip');
+
+    function fmt(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function render() {
+      const s = slides[current];
+      slideNum.textContent = `Slide ${current + 1}`;
+      slideTitle.textContent = s.title;
+      slideSub.textContent = s.sub;
+      coachCue.textContent = s.cue;
+      progressChip.textContent = `Slide ${current + 1} / ${slides.length}`;
+      movementList.innerHTML = s.movements.map(m => `<div class="movement">${m}</div>`).join('');
+      timerDisplay.textContent = fmt(timeLeft);
+    }
+
+    function stopTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function resetTimer() {
+      stopTimer();
+      timeLeft = slides[current].duration;
+      render();
+    }
+
+    function toggleTimer() {
+      if (timerId) {
+        stopTimer();
+        return;
+      }
+      timerId = setInterval(() => {
+        if (timeLeft > 0) {
+          timeLeft -= 1;
+          timerDisplay.textContent = fmt(timeLeft);
+        } else {
+          stopTimer();
+        }
+      }, 1000);
+    }
+
+    function nextSlide() {
+      stopTimer();
+      current = (current + 1) % slides.length;
+      timeLeft = slides[current].duration;
+      render();
+    }
+
+    function prevSlide() {
+      stopTimer();
+      current = (current - 1 + slides.length) % slides.length;
+      timeLeft = slides[current].duration;
+      render();
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', nextSlide);
+    document.getElementById('prevBtn').addEventListener('click', prevSlide);
+    document.getElementById('startPauseBtn').addEventListener('click', toggleTimer);
+    document.getElementById('resetBtn').addEventListener('click', resetTimer);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === ' ' || e.code === 'Space') {
+        e.preventDefault();
+        toggleTimer();
+      } else if (e.key.toLowerCase() === 'r') {
+        e.preventDefault();
+        resetTimer();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
